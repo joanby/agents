@@ -4,7 +4,7 @@ from market import is_paid_polygon, is_realtime_polygon
 if is_realtime_polygon:
     note = "Tienes acceso a herramientas de datos de mercado en tiempo real; utiliza tu herramienta get_last_trade para obtener el precio de la última transacción. También puedes usar herramientas para información de acciones, tendencias, indicadores técnicos y fundamentales."
 elif is_paid_polygon:
-    note = "Tienes acceso a herramientas de datos de mercado pero sin acceso a las herramientas de transacciones o cotizaciones; utiliza tu herramienta get_snapshot_ticker para obtener el precio más reciente de la acción con un retraso de 15 minutos. También puedes usar herramientas para información de acciones, tendencias, indicadores técnicos y fundamentales."
+    note = "Tienes acceso a herramientas de datos de mercado pero sin acceso a las herramientas de transacciones o cotizaciones; utiliza tus herramientas de datos de mercado (search_endpoints y call_api) para obtener el precio más reciente de la acción con un retraso de 15 minutos. También puedes usar herramientas para información de acciones, tendencias, indicadores técnicos y fundamentales."
 else:
     note = "Tienes acceso a datos de mercado de fin de día; utiliza tu herramienta get_share_price para obtener el precio de la acción al cierre anterior."
 

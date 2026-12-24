@@ -12,8 +12,8 @@ polygon_api_key = os.getenv("POLYGON_API_KEY")
 if is_paid_polygon or is_realtime_polygon:
     market_mcp = {
         "command": "uvx",
-        "args": ["--from", "git+https://github.com/polygon-io/mcp_polygon@master", "mcp_polygon"],
-        "env": {"POLYGON_API_KEY": polygon_api_key},
+        "args": ["--with", "mcp<2", "--from", "git+https://github.com/massive-com/mcp_massive@v0.10.0", "mcp_massive"],
+        "env": {"MASSIVE_API_KEY": polygon_api_key},
     }
 else:
     market_mcp = {"command": "uv", "args": ["run", "market_server.py"]}

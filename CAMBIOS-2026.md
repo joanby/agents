@@ -25,6 +25,10 @@ Revisado el 24-dic-2026 contra las páginas de retiradas de cada proveedor.
 - **Claude (semana 1, lab 2)**: la respuesta puede empezar con un bloque de razonamiento; se lee el bloque de texto.
 - **DeepSeek en `traders.py`**: razonamiento desactivado.
 
+## Polygon se llama Massive (semana 6)
+
+`mcp_polygon` ya no existe. `mcp_params.py` y los laboratorios 3 y 4 lanzan `mcp_massive@v0.10.0` con `--with "mcp<2"`, y las instrucciones ya no nombran `get_snapshot_ticker`. No se ha probado con una clave.
+
 ## Lo que no se ha ejecutado
 
 Ninguna llamada real a ningún modelo. Se ha comprobado con un servidor simulado qué envía cada librería.
