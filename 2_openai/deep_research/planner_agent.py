@@ -19,6 +19,6 @@ class WebSearchPlan(BaseModel):
 planner_agent = Agent(
     name="Agente de planificación",
     instructions=INSTRUCTIONS,
-    model="gpt-4o-mini",
+    model="gpt-6-luna",
     output_type=WebSearchPlan,
 )

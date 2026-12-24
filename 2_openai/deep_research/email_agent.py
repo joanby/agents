@@ -25,5 +25,5 @@ email_agent = Agent(
     name="Agente de correo electrónico",
     instructions=INSTRUCTIONS,
     tools=[send_email],
-    model="gpt-4o-mini",
+    model="gpt-6-luna",
 )

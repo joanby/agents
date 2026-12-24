@@ -1,7 +1,7 @@
 from contextlib import AsyncExitStack
 from accounts_client import read_accounts_resource, read_strategy_resource
 from tracers import make_trace_id
-from agents import Agent, Tool, Runner, OpenAIChatCompletionsModel, trace
+from agents import ModelSettings, Agent, Tool, Runner, OpenAIChatCompletionsModel, trace
 from openai import AsyncOpenAI
 from dotenv import load_dotenv
 import os
@@ -36,6 +36,13 @@ grok_client = AsyncOpenAI(base_url=GROK_BASE_URL, api_key=grok_api_key)
 gemini_client = AsyncOpenAI(base_url=GEMINI_BASE_URL, api_key=google_api_key)
 
 
+def get_settings(model_name: str) -> ModelSettings:
+    """DeepSeek piensa por defecto y así no admite herramientas sin devolverle reasoning_content."""
+    if "deepseek" in model_name:
+        return ModelSettings(extra_body={"thinking": {"type": "disabled"}})
+    return ModelSettings()
+
+
 def get_model(model_name: str):
     if "/" in model_name:
         return OpenAIChatCompletionsModel(model=model_name, openai_client=openrouter_client)
@@ -54,6 +61,7 @@ async def get_researcher(mcp_servers, model_name) -> Agent:
         name="Researcher",
         instructions=researcher_instructions(),
         model=get_model(model_name),
+        model_settings=get_settings(model_name),
         mcp_servers=mcp_servers,
     )
     return researcher
@@ -65,7 +73,7 @@ async def get_researcher_tool(mcp_servers, model_name) -> Tool:
 
 
 class Trader:
-    def __init__(self, name: str, lastname="Trader", model_name="gpt-4o-mini"):
+    def __init__(self, name: str, lastname="Trader", model_name="gpt-6-luna"):
         self.name = name
         self.lastname = lastname
         self.agent = None
@@ -78,6 +86,7 @@ class Trader:
             name=self.name,
             instructions=trader_instructions(self.name),
             model=get_model(self.model_name),
+            model_settings=get_settings(self.model_name),
             tools=[tool],
             mcp_servers=trader_mcp_servers,
         )

@@ -1,7 +1,12 @@
 # src/financial_researcher/crew.py
-from crewai import Agent, Crew, Process, Task
+from crewai import LLM, Agent, Crew, Process, Task
 from crewai.project import CrewBase, agent, crew, task
 from crewai_tools import SerperDevTool
+
+def gpt(agent_config):
+    """CrewAI envía `stop`, que GPT-6 solo admite sin razonamiento."""
+    return LLM(model=agent_config["llm"], reasoning_effort="none", allowed_openai_params=["reasoning_effort"])
+
 
 @CrewBase
 class ResearchCrew():
@@ -10,7 +15,7 @@ class ResearchCrew():
     @agent
     def researcher(self) -> Agent:
         return Agent(
-            config=self.agents_config['researcher'],
+            config=self.agents_config['researcher'], llm=gpt(self.agents_config['researcher']),
             verbose=True,
             tools=[SerperDevTool()]
         )

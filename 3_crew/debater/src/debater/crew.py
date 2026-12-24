@@ -1,5 +1,10 @@
-from crewai import Agent, Crew, Process, Task
+from crewai import LLM, Agent, Crew, Process, Task
 from crewai.project import CrewBase, agent, crew, task
+
+
+def gpt(agent_config):
+    """CrewAI envía `stop`, que GPT-6 solo admite sin razonamiento."""
+    return LLM(model=agent_config["llm"], reasoning_effort="none", allowed_openai_params=["reasoning_effort"])
 
 
 @CrewBase
@@ -13,7 +18,7 @@ class Debate():
     @agent
     def debater(self) -> Agent:
         return Agent(
-            config=self.agents_config['debater'],
+            config=self.agents_config['debater'], llm=gpt(self.agents_config['debater']),
             verbose=True
         )
 

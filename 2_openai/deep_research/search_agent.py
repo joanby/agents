@@ -12,6 +12,6 @@ search_agent = Agent(
     name="Agente de búsqueda",
     instructions=INSTRUCTIONS,
     tools=[WebSearchTool(search_context_size="low")],
-    model="gpt-4o-mini",
+    model="gpt-6-luna",
     model_settings=ModelSettings(tool_choice="required"),
 )

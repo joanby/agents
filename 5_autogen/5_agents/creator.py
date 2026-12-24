@@ -33,7 +33,7 @@ class Creator(RoutedAgent):
 
     def __init__(self, name) -> None:
         super().__init__(name)
-        model_client = OpenAIChatCompletionClient(model="gpt-4o-mini", temperature=1.0)
+        model_client = OpenAIChatCompletionClient(model="gpt-6-luna", model_info={"vision": True, "function_calling": True, "json_output": True, "structured_output": True, "family": "unknown"}, reasoning_effort="none", temperature=1.0)
         self._delegate = AssistantAgent(name, model_client=model_client, system_message=self.system_message)
 
     def get_user_prompt(self):

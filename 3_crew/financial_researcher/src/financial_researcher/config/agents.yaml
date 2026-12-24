@@ -8,7 +8,7 @@ researcher:
     la información más relevante sobre {company}.
     Conocido por tu habilidad para encontrar la información más relevante
     y presentarlo de manera clara y concisa.
-  llm: openai/gpt-4o-mini
+  llm: openai/gpt-6-luna
 
 analyst:
   role: >
@@ -21,4 +21,4 @@ analyst:
     y investigación de empresas. Tienes habilidades para identificar patrones y extraer
     ideas significativas de los datos de investigación, luego comunicarlas
     a través de informes bien elaborados.
-  llm: groq/llama-3.3-70b-versatile
+  llm: groq/openai/gpt-oss-120b

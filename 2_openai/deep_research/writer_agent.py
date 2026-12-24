@@ -22,6 +22,6 @@ class ReportData(BaseModel):
 writer_agent = Agent(
     name="Agente de escritura",
     instructions=INSTRUCTIONS,
-    model="gpt-4o-mini",
+    model="gpt-6-luna",
     output_type=ReportData,
 )

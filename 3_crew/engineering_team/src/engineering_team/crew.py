@@ -1,6 +1,21 @@
-from crewai import Agent, Crew, Process, Task
+from crewai import LLM, Agent, Crew, Process, Task
 from crewai.project import CrewBase, agent, crew, task
 
+
+
+def gpt(agent_config):
+    """CrewAI envía `stop`, que GPT-6 solo admite sin razonamiento."""
+    return LLM(model=agent_config["llm"], reasoning_effort="none", allowed_openai_params=["reasoning_effort"])
+
+
+class Claude(LLM):
+    """Claude no admite que la conversación termine en un turno del asistente (pasa al usar herramientas)."""
+
+    def _format_messages_for_provider(self, messages):
+        messages = super()._format_messages_for_provider(messages)
+        if messages[-1]["role"] == "assistant":
+            messages = [*messages, {"role": "user", "content": "Continue."}]
+        return messages
 
 
 @CrewBase
@@ -13,14 +28,14 @@ class EngineeringTeam():
     @agent
     def engineering_lead(self) -> Agent:
         return Agent(
-            config=self.agents_config['engineering_lead'],
+            config=self.agents_config['engineering_lead'], llm=gpt(self.agents_config['engineering_lead']),
             verbose=True,
         )
 
     @agent
     def backend_engineer(self) -> Agent:
         return Agent(
-            config=self.agents_config['backend_engineer'],
+            config=self.agents_config['backend_engineer'], llm=Claude(model=self.agents_config['backend_engineer']['llm'], max_tokens=16000),
             verbose=True,
             allow_code_execution=True,
             code_execution_mode="safe",  # Uses Docker for safety
@@ -31,7 +46,7 @@ class EngineeringTeam():
     @agent
     def frontend_engineer(self) -> Agent:
         return Agent(
-            config=self.agents_config['frontend_engineer'],
+            config=self.agents_config['frontend_engineer'], llm=LLM(model=self.agents_config['frontend_engineer']['llm'], max_tokens=16000),
             verbose=True,
         )
     

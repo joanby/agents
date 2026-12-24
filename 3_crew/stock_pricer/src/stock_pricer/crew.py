@@ -1,4 +1,4 @@
-from crewai import Agent, Crew, Process, Task
+from crewai import LLM, Agent, Crew, Process, Task
 from crewai.project import CrewBase, agent, crew, task
 from crewai_tools import SerperDevTool
 from pydantic import BaseModel, Field
@@ -30,6 +30,11 @@ class TrendingCompanyResearchList(BaseModel):
     research_list: List[TrendingCompanyResearch] = Field(description="Investigación exhaustiva sobre todas las empresas en tendencia")
 
 
+def gpt(agent_config):
+    """CrewAI envía `stop`, que GPT-6 solo admite sin razonamiento."""
+    return LLM(model=agent_config["llm"], reasoning_effort="none", allowed_openai_params=["reasoning_effort"])
+
+
 @CrewBase
 class StockPicker():
     """Crew para seleccionar la mejor empresa para inversión"""
@@ -39,18 +44,18 @@ class StockPicker():
 
     @agent
     def trending_company_finder(self) -> Agent:
-        return Agent(config=self.agents_config['trending_company_finder'],
+        return Agent(config=self.agents_config['trending_company_finder'], llm=gpt(self.agents_config['trending_company_finder']),
                      tools=[SerperDevTool()], 
                      memory = True)
     
     @agent
     def financial_researcher(self) -> Agent:
-        return Agent(config=self.agents_config['financial_researcher'], 
+        return Agent(config=self.agents_config['financial_researcher'], llm=gpt(self.agents_config['financial_researcher']), 
                      tools=[SerperDevTool()])
 
     @agent
     def stock_picker(self) -> Agent:
-        return Agent(config=self.agents_config['stock_picker'], 
+        return Agent(config=self.agents_config['stock_picker'], llm=gpt(self.agents_config['stock_picker']), 
                      tools=[PushNotificationTool()], 
                      memory = True)
     
@@ -82,7 +87,7 @@ class StockPicker():
         """Crea la crew para seleccionar la mejor empresa para inversión"""
 
         manager = Agent(
-            config=self.agents_config['manager'],
+            config=self.agents_config['manager'], llm=gpt(self.agents_config['manager']),
             allow_delegation=True
         )
 
