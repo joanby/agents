@@ -1,3 +1,5 @@
+> **Actualización 2026.** Los modelos del vídeo se han apagado o tienen fecha de apagado. Si empiezas el curso hoy, usa la rama [`update-2026`](https://github.com/joanby/agents/tree/update-2026). Qué se ha cambiado y por qué está en su [`CAMBIOS-2026.md`](https://github.com/joanby/agents/blob/update-2026/CAMBIOS-2026.md). Para usarla: `git clone -b update-2026 https://github.com/joanby/agents.git` (o `git checkout update-2026` si ya lo tienes clonado).
+
 ## Domina la Ingeniería de IA Agente: Construye Agentes Autónomos de IA
 
 ### Un viaje de 6 semanas para programar y desplegar Agentes de IA con OpenAI Agents SDK, CrewAI, LangGraph, AutoGen y MCP
